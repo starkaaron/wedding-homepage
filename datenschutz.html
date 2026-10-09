@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Datenschutzerklärung | Aaron & Mara</title>
+    
+    <link rel="icon" type="image/png" href="bilder/logo2.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- GRUNDLAGEN & VARIABLEN --- */
+        :root {
+            --primary-color: #3b4e3c; 
+            --secondary-color: #f7f4f0; 
+            --text-color: #4a4a4a; 
+            --light-bg: #ffffff;
+            --font-heading: 'Playfair Display', serif; 
+            --font-text: 'Montserrat', sans-serif; 
+            --font-quote: 'Cormorant Garamond', serif;
+            --radius-cards: 16px;
+            --radius-buttons: 50px;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0; 
+            padding: 0; 
+        }
+
+        html { 
+            scroll-behavior: smooth; 
+        }
+
+        body {
+            font-family: var(--font-text);
+            color: var(--text-color);
+            background-color: var(--secondary-color); 
+            line-height: 1.8; 
+            font-weight: 300;
+            position: relative;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Dezent geprägtes Wasserzeichen */
+        body::before {
+            content: ''; 
+            position: fixed; 
+            top: 50%; 
+            left: 50%; 
+            transform: translate(-50%, -50%);
+            width: 70vw; 
+            height: 70vh;
+            background-image: url('bilder/logo2.png'); 
+            background-repeat: no-repeat;
+            background-position: center; 
+            background-size: contain; 
+            opacity: 0.25;
+            mix-blend-mode: overlay;
+            filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.03)) drop-shadow(-1px -1px 1px rgba(255, 255, 255, 0.9));
+            z-index: -10; 
+            pointer-events: none;
+        }
+
+        h1, h2, h3, h4 { 
+            font-family: var(--font-heading); 
+            font-weight: 400; 
+            color: var(--primary-color); 
+            margin-bottom: 20px; 
+        }
+
+        a { 
+            color: var(--primary-color); 
+            text-decoration: none; 
+            transition: opacity 0.3s ease; 
+        }
+
+        a:hover { 
+            opacity: 0.6; 
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.98); 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+            min-height: 70px;
+        }
+
+        .logo img { 
+            max-height: 40px; 
+            object-fit: contain; 
+        }
+
+        nav ul { 
+            list-style: none; 
+            display: flex; 
+            gap: 35px; 
+        }
+
+        nav a { 
+            text-transform: uppercase; 
+            font-size: 0.8rem; 
+            letter-spacing: 2px; 
+            font-weight: 500; 
+        }
+
+        .back-nav-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+
+        /* --- CONTENT BEREICH --- */
+        main {
+            flex: 1;
+            padding: 80px 5% 100px;
+            max-width: 850px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .legal-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .pre-title { 
+            font-size: 0.9rem; 
+            letter-spacing: 4px; 
+            text-transform: uppercase; 
+            color: var(--primary-color); 
+            font-weight: 500; 
+            display: block; 
+            margin-bottom: 10px;
+        }
+
+        .legal-header h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+        }
+
+        .legal-card {
+            background: #ffffff;
+            padding: 50px 45px;
+            border-radius: var(--radius-cards);
+            border: 1px solid rgba(59, 78, 60, 0.08);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+
+        .legal-card h2 {
+            font-size: 1.4rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(59, 78, 60, 0.1);
+            padding-bottom: 8px;
+        }
+
+        .legal-card h2:first-of-type {
+            margin-top: 0;
+        }
+
+        .legal-card h3 {
+            font-size: 1.15rem;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-family: var(--font-text);
+            font-weight: 600;
+        }
+
+        .legal-card p, .legal-card ul {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 16px;
+            line-height: 1.8;
+        }
+
+        .legal-card ul {
+            padding-left: 25px;
+        }
+
+        .legal-card li {
+            margin-bottom: 8px;
+        }
+
+        .legal-badge {
+            display: inline-block;
+            background-color: rgba(59, 78, 60, 0.08);
+            color: var(--primary-color);
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .contact-box {
+            background: var(--secondary-color);
+            padding: 20px 25px;
+            border-radius: 10px;
+            border-left: 3px solid var(--primary-color);
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .btn-back-home {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: 1px solid var(--primary-color);
+            border-radius: var(--radius-buttons);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-back-home:hover {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            opacity: 1;
+        }
+
+        /* --- FOOTER --- */
+        footer { 
+            background-color: #273328; 
+            color: #d1d1d1; 
+            padding: 60px 5% 40px; 
+            text-align: center; 
+            font-size: 0.9rem; 
+        }
+
+        .footer-logo { 
+            margin-bottom: 25px; 
+            opacity: 0.5; 
+        }
+
+        .footer-logo img { 
+            max-height: 50px; 
+        }
+
+        .footer-links { 
+            margin-top: 30px; 
+            padding-top: 25px; 
+            border-top: 1px solid rgba(255,255,255,0.05); 
+            display: flex; 
+            justify-content: center; 
+            gap: 30px; 
+            font-size: 0.8rem; 
+            letter-spacing: 1px; 
+            text-transform: uppercase; 
+        }
+
+        .footer-links a { color: #888; } 
+        .footer-links a:hover { color: #fff; }
+
+        @media (max-width: 768px) {
+            .legal-card { padding: 35px 25px; }
+            .legal-header h1 { font-size: 2.3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <a href="index.html"><img src="bilder/logo.png" alt="Aaron & Mara Logo"></a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="back-nav-link">← Zurück zur Startseite</a></li>
+                <li><a href="impressum.html">Impressum</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="legal-header">
+            <span class="pre-title">Transparenz & Schutz eurer Daten</span>
+            <h1>Datenschutzerklärung</h1>
+        </div>
+
+        <div class="legal-card">
+            <div class="legal-badge">Private Hochzeitsseite</div>
+            
+            <p>
+                Der Schutz eurer persönlichen Daten ist uns sehr wichtig. Diese Website dient ausschließlich dazu, euch als geladene Gäste über unsere Hochzeit zu informieren. Da wir Privatpersonen sind und keine kommerziellen Absichten verfolgen, erheben und verarbeiten wir über diese Website selbst so wenige Daten wie technisch möglich.
+            </p>
+
+            <h2>1. Verantwortliche Personen</h2>
+            <p>Verantwortlich für die Datenverarbeitung auf dieser Webseite sind:</p>
+            <div class="contact-box">
+                <p style="margin-bottom: 4px;"><strong>Aaron & Mara [Nachname]</strong></p>
+                <p style="margin-bottom: 4px;">[Musterstraße 12, PLZ Ort]</p>
+                <p style="margin-bottom: 4px;"><strong>Telefon:</strong> Mara: +49 174 5459691 &nbsp;|&nbsp; Aaron: +49 157 37134072</p>
+                <p style="margin-bottom: 0;"><strong>E-Mail:</strong> [eure-hochzeits-email@domain.de]</p>
+            </div>
+
+            <h2>2. Bereitstellung der Website & Webhosting (Server-Logfiles)</h2>
+            <p>
+                Beim Aufrufen unserer Website erfasst der Webserver des Hosting-Anbieters automatisch Informationen, die euer Browser an den Server übermittelt. Dies ist technisch erforderlich, um euch die Website stabil und sicher anzeigen zu können:
+            </p>
+            <ul>
+                <li>IP-Adresse des zugreifenden Geräts</li>
+                <li>Datum und Uhrzeit des Abrufs</li>
+                <li>Name und URL der abgerufenen Datei / Unterseite</li>
+                <li>Referrer URL (die zuvor besuchte Seite)</li>
+                <li>Verwendeter Browser und Betriebssystem</li>
+            </ul>
+            <p>
+                Diese Protokolldaten werden ausschließlich zur Sicherstellung des Betriebs, zur Fehleranalyse sowie zur Abwehr von Cyberangriffen gespeichert und in der Regel nach wenigen Tagen automatisch gelöscht. Es findet keine Zusammenführung mit anderen Datenquellen statt.
+            </p>
+
+            <h2>3. Externe Links & Dienste von Drittanbietern</h2>
+            <p>
+                Auf unserer Website sind an einigen Stellen externe Dienste verlinkt, um euch den Tag und die Vorbereitung zu erleichtern:
+            </p>
+
+            <h3>a) Google Fonts (Schriftarten)</h3>
+            <p>
+                Diese Website nutzt zur einheitlichen und ansprechenden Darstellung von Texten sogenannte Web Fonts von Google (Google Fonts). Beim Aufruf der Seite lädt euer Browser die benötigten Schriften in euren Browsercache. Hierbei wird eine Verbindung zu den Servern von Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) aufgebaut, wodurch Google Kenntnis darüber erlangt, dass von eurer IP-Adresse aus unsere Website aufgerufen wurde.
+            </p>
+
+            <h3>b) Google Maps (Anfahrtslinks)</h3>
+            <p>
+                In unserem Programm („Gottesdienst“ und „Die Feier“) haben wir direkte Links zu Google Maps hinterlegt, damit ihr die Anfahrt zur Kirche bzw. zur Location bequem planen könnt. Es handelt sich um einfache Verlinkungen (keine eingebetteten interaktiven iFrames). Erst wenn ihr aktiv auf den Button „Anfahrt“ klickt, werdet ihr auf die Website von Google weitergeleitet.
+            </p>
+
+            <h3>c) Wunschliste (Google Sheets)</h3>
+            <p>
+                Im Bereich Geschenke verlinken wir auf ein Google Spreadsheet zur Koordination unserer Wunschliste. Erst wenn ihr auf „Liste ansehen“ klickt, verlasst ihr unsere Website und ruft das Angebot von Google auf.
+            </p>
+
+            <h3>d) Fotoupload (Cloud-Speicher)</h3>
+            <p>
+                Im Bereich „Erinnerungen teilen“ bieten wir euch die Möglichkeit, eure während der Feier gemachten Schnappschüsse über einen externen Link hochzuladen. Beim Klick auf den Upload-Button werdet ihr zu unserem externen Cloud-Anbieter weitergeleitet. Wir bitten euch, beim Hochladen von Fotos das Recht am eigenen Bild der abgebildeten Personen zu respektieren.
+            </p>
+
+            <h2>4. Cookies & Tracking</h2>
+            <p>
+                Unsere private Webseite verwendet <strong>weder Tracking-Cookies, Werbe-Tracker noch Analysetools</strong> (wie z. B. Google Analytics oder Meta Pixel). Sämtliche Animationen und der Countdown werden lokal in eurem Browser per modernem JavaScript ausgeführt.
+            </p>
+
+            <h2>5. Eure Rechte</h2>
+            <p>
+                Nach den Bestimmungen der Datenschutz-Grundverordnung (DSGVO) habt ihr jederzeit das Recht, unentgeltlich Auskunft über eure bei uns etwaig verarbeiteten personenbezogenen Daten zu erhalten sowie ggf. deren Berichtigung, Sperrung oder Löschung zu verlangen.
+            </p>
+            <p>
+                Wendet euch dazu einfach direkt an uns per WhatsApp, Telefon oder E-Mail.
+            </p>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="index.html" class="btn-back-home">Zurück zur Hochzeitshomepage</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-logo">
+            <a href="index.html"><img src="bilder/logo2.png" alt="Aaron & Mara Logo"></a>
+        </div>
+        <div class="footer-links">
+            <a href="index.html">Startseite</a>
+            <a href="impressum.html">Impressum</a>
+            <a href="datenschutz.html" style="color: #fff;">Datenschutz</a>
+        </div>
+    </footer>
+
+</body>
+</html>
