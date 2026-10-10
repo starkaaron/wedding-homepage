@@ -45,103 +45,212 @@
             overflow-x: hidden;
         }
 
+        /* --- LOGIN OVERLAY STYLES --- */
+        #protected-content {
+            display: none; /* Standardmäßig versteckt, bis Login erfolgreich */
+        }
+
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: var(--secondary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            padding: 50px 40px;
+            border-radius: var(--radius-cards);
+            border: 1px solid rgba(59, 78, 60, 0.08);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+        }
+
+        .login-card img {
+            max-height: 50px;
+            margin-bottom: 25px;
+        }
+
+        .login-card h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .login-card p {
+            font-size: 0.9rem;
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .login-field {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .login-label {
+            display: block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid rgba(59, 78, 60, 0.2);
+            border-radius: 8px;
+            font-family: var(--font-text);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+            background: #faf9f6;
+        }
+
+        .login-input:focus {
+            border-color: var(--primary-color);
+            background: #ffffff;
+        }
+
+        .login-btn {
+            width: 100%;
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-buttons);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .login-error {
+            background-color: rgba(217, 83, 79, 0.1);
+            color: #d9534f;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            display: none;
+        }
+
         /* --- DEZENTES, GEPÄRGTES WASSERZEICHEN --- */
         body::before {
-            content: ''; 
-            position: fixed; 
-            top: 50%; 
-            left: 50%; 
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
             transform: translate(-50%, -50%);
-            width: 70vw; 
+            width: 70vw;
             height: 70vh;
-            background-image: url('bilder/logo2.png'); 
+            background-image: url('bilder/logo2.png');
             background-repeat: no-repeat;
-            background-position: center; 
-            background-size: contain; 
-            
+            background-position: center;
+            background-size: contain;
+
             opacity: 0.25;
             mix-blend-mode: overlay;
             filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.03)) drop-shadow(-1px -1px 1px rgba(255, 255, 255, 0.9));
-            
-            z-index: -10; 
+
+            z-index: -10;
             pointer-events: none;
         }
 
-        h1, h2, h3, h4 { 
-            font-family: var(--font-heading); 
-            font-weight: 400; 
-            color: var(--primary-color); 
-            margin-bottom: 20px; 
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            color: var(--primary-color);
+            margin-bottom: 20px;
         }
 
-        a { 
-            color: var(--primary-color); 
-            text-decoration: none; 
-            transition: opacity 0.3s ease; 
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: opacity 0.3s ease;
         }
 
-        a:hover { 
-            opacity: 0.6; 
+        a:hover {
+            opacity: 0.6;
         }
 
         /* --- ANIMATIONEN --- */
-        @keyframes fadeUp { 
-            to { opacity: 1; transform: translateY(0); } 
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
         }
-        
-        .anim-up { 
-            opacity: 0; 
-            transform: translateY(30px); 
-            animation: fadeUp 1s ease-out forwards; 
-            will-change: transform, opacity; 
+
+        .anim-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease-out forwards;
+            will-change: transform, opacity;
         }
-        
-        .delay-1 { animation-delay: 0.1s; } 
-        .delay-2 { animation-delay: 0.3s; } 
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.3s; }
         .delay-3 { animation-delay: 0.5s; }
 
-        .scroll-anim { 
-            opacity: 0; 
-            transform: translateY(30px); 
-            transition: opacity 0.8s ease-out, transform 0.8s ease-out; 
-            will-change: transform, opacity; 
+        .scroll-anim {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: transform, opacity;
         }
-        
-        .scroll-anim.is-visible { 
-            opacity: 1; 
-            transform: translateY(0); 
+
+        .scroll-anim.is-visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        
+
         /* --- HEADER & NAVIGATION --- */
         header {
-            background-color: rgba(255, 255, 255, 0.98); 
-            padding: 15px 5%; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            position: sticky; 
-            top: 0; 
-            z-index: 1000; 
+            background-color: rgba(255, 255, 255, 0.98);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
             box-shadow: 0 2px 15px rgba(0,0,0,0.03);
             min-height: 70px;
         }
 
-        .logo img { 
-            max-height: 40px; 
-            object-fit: contain; 
+        .logo img {
+            max-height: 40px;
+            object-fit: contain;
         }
 
-        nav ul { 
-            list-style: none; 
-            display: flex; 
-            gap: 35px; 
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 35px;
         }
 
-        nav a { 
-            text-transform: uppercase; 
-            font-size: 0.8rem; 
-            letter-spacing: 2px; 
-            font-weight: 500; 
+        nav a {
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            font-weight: 500;
         }
 
         /* --- STICKY COUNTDOWN IN DER NAVBAR --- */
@@ -176,217 +285,217 @@
             color: #777;
         }
 
-        @media (max-width: 900px) { 
-            nav { display: none; } 
+        @media (max-width: 900px) {
+            nav { display: none; }
             .nav-countdown { position: static; transform: none; margin-left: auto; font-size: 1rem; }
         }
 
         /* --- SECTIONS ALLGEMEIN --- */
-        section { 
-            padding: 100px 5%; 
-            max-width: 1200px; 
-            margin: 0 auto; 
-            text-align: center; 
+        section {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
         }
 
-        .section-bg-light { 
-            background-color: var(--light-bg); 
-            max-width: 100%; 
+        .section-bg-light {
+            background-color: var(--light-bg);
+            max-width: 100%;
         }
 
         /* --- HERO BEREICH --- */
         .hero {
-            display: flex; 
-            flex-direction: row; 
-            align-items: center; 
+            display: flex;
+            flex-direction: row;
+            align-items: center;
             justify-content: space-between;
-            height: calc(100vh - 70px); 
-            min-height: 600px; 
-            padding: 0 10%; 
-            position: relative; 
+            height: calc(100vh - 70px);
+            min-height: 600px;
+            padding: 0 10%;
+            position: relative;
             z-index: 1;
         }
 
-        .hero-text { 
-            flex: 1; 
-            text-align: left; 
-            padding-right: 5%; 
+        .hero-text {
+            flex: 1;
+            text-align: left;
+            padding-right: 5%;
         }
 
-        .hero-text h1 { 
-            font-size: 4.5rem; 
-            margin-bottom: 5px; 
-            line-height: 1.1; 
-            font-style: normal; 
+        .hero-text h1 {
+            font-size: 4.5rem;
+            margin-bottom: 5px;
+            line-height: 1.1;
+            font-style: normal;
         }
 
-        .hero-text .date { 
-            font-size: 1.1rem; 
-            letter-spacing: 5px; 
-            text-transform: uppercase; 
-            margin-bottom: 30px; 
-            color: #777; 
+        .hero-text .date {
+            font-size: 1.1rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+            color: #777;
         }
 
-        .hero-text .pre-title { 
-            font-size: 1rem; 
-            letter-spacing: 4px; 
-            text-transform: uppercase; 
-            color: var(--primary-color); 
-            font-weight: 500; 
-            display: block; 
+        .hero-text .pre-title {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--primary-color);
+            font-weight: 500;
+            display: block;
         }
 
         /* Integrierter Countdown */
-        .hero-countdown { 
-            display: flex; 
-            gap: 20px; 
-            justify-content: flex-start; 
-            align-items: center; 
-            margin-top: 10px; 
+        .hero-countdown {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-start;
+            align-items: center;
+            margin-top: 10px;
         }
 
-        .hc-item { 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            background: rgba(59, 78, 60, 0.05); 
-            padding: 10px 15px; 
-            border-radius: 8px; 
-            min-width: 65px; 
+        .hc-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(59, 78, 60, 0.05);
+            padding: 10px 15px;
+            border-radius: 8px;
+            min-width: 65px;
         }
 
-        .hc-number { 
-            font-family: var(--font-heading); 
-            font-size: 1.8rem; 
-            color: var(--primary-color); 
-            line-height: 1; 
-            margin-bottom: 3px; 
+        .hc-number {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            line-height: 1;
+            margin-bottom: 3px;
         }
 
-        .hc-label { 
-            font-size: 0.65rem; 
-            text-transform: uppercase; 
-            letter-spacing: 2px; 
-            color: #777; 
-            font-weight: 600; 
+        .hc-label {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #777;
+            font-weight: 600;
         }
 
         .hero-img-container {
-            width: 340px; 
-            height: 500px; 
-            border-radius: 170px 170px 0 0; 
-            overflow: hidden; 
-            box-shadow: 0 15px 40px rgba(0,0,0,0.06); 
+            width: 340px;
+            height: 500px;
+            border-radius: 170px 170px 0 0;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
             position: relative;
         }
 
         .hero-img-container::after {
-            content: ''; 
-            position: absolute; 
-            top: 15px; 
-            left: 15px; 
-            right: 15px; 
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            right: 15px;
             bottom: 15px;
-            border: 1px solid rgba(255,255,255,0.4); 
-            border-radius: 155px 155px 0 0; 
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 155px 155px 0 0;
             pointer-events: none;
         }
 
-        .hero-img-container img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
+        .hero-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         @media (max-width: 900px) {
-            .hero { 
-                flex-direction: column; 
-                justify-content: center; 
-                height: auto; 
-                padding: 80px 5%; 
-                text-align: center; 
+            .hero {
+                flex-direction: column;
+                justify-content: center;
+                height: auto;
+                padding: 80px 5%;
+                text-align: center;
             }
-            .hero-text { 
-                text-align: center; 
-                padding-right: 0; 
-                margin-bottom: 50px; 
-                display: flex; 
-                flex-direction: column; 
-                align-items: center; 
+            .hero-text {
+                text-align: center;
+                padding-right: 0;
+                margin-bottom: 50px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
             }
             .hero-text h1 { font-size: 3.5rem; }
-            .hero-img-container { 
-                width: 280px; 
-                height: 400px; 
-                border-radius: 140px 140px 0 0; 
+            .hero-img-container {
+                width: 280px;
+                height: 400px;
+                border-radius: 140px 140px 0 0;
             }
         }
 
         /* --- ZITAT --- */
-        .enhanced-quote { 
-            padding: 100px 5%; 
-            max-width: 800px; 
-            margin: 0 auto; 
+        .enhanced-quote {
+            padding: 100px 5%;
+            max-width: 800px;
+            margin: 0 auto;
         }
 
-        .quote-icon-top { 
-            display: flex; 
-            justify-content: center; 
-            color: rgba(59, 78, 60, 0.2); 
-            margin: 30px 0; 
+        .quote-icon-top {
+            display: flex;
+            justify-content: center;
+            color: rgba(59, 78, 60, 0.2);
+            margin: 30px 0;
         }
 
-        .quote-icon-top svg { 
-            width: 35px; 
-            height: 35px; 
+        .quote-icon-top svg {
+            width: 35px;
+            height: 35px;
         }
 
-        .enhanced-quote blockquote { 
-            font-family: var(--font-quote); 
-            font-size: 2.2rem; 
-            font-style: italic; 
-            color: var(--primary-color); 
-            line-height: 1.4; 
-            margin: 30px 0; 
-            font-weight: 400; 
+        .enhanced-quote blockquote {
+            font-family: var(--font-quote);
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--primary-color);
+            line-height: 1.4;
+            margin: 30px 0;
+            font-weight: 400;
         }
 
-        .enhanced-quote span { 
-            display: block; 
-            font-size: 0.85rem; 
-            font-weight: 500; 
-            letter-spacing: 4px; 
-            text-transform: uppercase; 
-            color: #999; 
-            margin-top: 20px; 
+        .enhanced-quote span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #999;
+            margin-top: 20px;
         }
 
-        /* --- INFOS (NEUES, ÄSTHETISCHES LAYOUT) --- */
-        .info-split { 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            gap: 80px; 
-            margin-top: 80px; 
-            text-align: left; 
+        /* --- INFOS --- */
+        .info-split {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 80px;
+            margin-top: 80px;
+            text-align: left;
         }
 
-        .info-split.reverse { 
-            flex-direction: row-reverse; 
+        .info-split.reverse {
+            flex-direction: row-reverse;
         }
 
-        .info-text { 
-            flex: 1; 
-            max-width: 500px; 
+        .info-text {
+            flex: 1;
+            max-width: 500px;
         }
 
-        .info-text h3 { 
-            font-size: 2.5rem; 
-            margin-bottom: 40px; 
+        .info-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
             position: relative;
         }
-        
+
         .wedding-event-details {
             display: flex;
             flex-direction: column;
@@ -434,36 +543,35 @@
             line-height: 1.6;
             margin-bottom: 0;
         }
-        
+
         .map-link-btn {
-            display: inline-flex; 
-            align-items: center; 
-            gap: 8px; 
-            margin-top: 12px; 
-            font-size: 0.75rem; 
-            text-transform: uppercase; 
-            letter-spacing: 1px; 
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             font-weight: 600;
-            color: var(--primary-color); 
-            padding: 6px 18px; 
-            border: 1px solid rgba(59, 78, 60, 0.2); 
+            color: var(--primary-color);
+            padding: 6px 18px;
+            border: 1px solid rgba(59, 78, 60, 0.2);
             border-radius: 30px;
             transition: all 0.3s ease;
         }
 
-        .map-link-btn:hover { 
-            background-color: var(--primary-color); 
-            color: #fff; 
+        .map-link-btn:hover {
+            background-color: var(--primary-color);
+            color: #fff;
         }
 
-        .map-link-btn svg { 
-            width: 14px; 
-            height: 14px; 
-            margin-top: 0; 
-            color: inherit; 
+        .map-link-btn svg {
+            width: 14px;
+            height: 14px;
+            margin-top: 0;
+            color: inherit;
         }
 
-        /* Ästhetischer Bild-Wrapper mit versetztem Rahmen */
         .info-img-wrapper {
             position: relative;
             width: 360px;
@@ -488,33 +596,33 @@
             right: -20px;
         }
 
-        .info-img { 
-            width: 100%; 
-            height: 100%; 
-            border-radius: 180px 180px 0 0; 
-            overflow: hidden; 
-            box-shadow: 0 15px 40px rgba(0,0,0,0.08); 
+        .info-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 180px 180px 0 0;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
             position: relative;
             z-index: 1;
             background: var(--light-bg);
         }
 
-        .info-img img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; 
+        .info-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         @media (max-width: 768px) {
-            .info-split, .info-split.reverse { 
-                flex-direction: column; 
-                gap: 50px; 
+            .info-split, .info-split.reverse {
+                flex-direction: column;
+                gap: 50px;
             }
             .info-text { max-width: 100%; }
-            .info-img-wrapper { 
-                width: 300px; 
-                height: 420px; 
-                margin: 0 auto; 
+            .info-img-wrapper {
+                width: 300px;
+                height: 420px;
+                margin: 0 auto;
             }
             .info-img-wrapper::before {
                 top: -15px;
@@ -530,31 +638,31 @@
         }
 
         /* --- GESCHENKE --- */
-        .gifts-intro { 
-            max-width: 650px; 
-            margin: 0 auto 50px auto; 
-            font-size: 1.05rem; 
+        .gifts-intro {
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+            font-size: 1.05rem;
         }
 
-        .gifts-grid { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
-            gap: 40px; 
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
         }
 
-        .gift-card { 
-            background: #ffffff; 
-            padding: 60px 40px; 
-            border-radius: var(--radius-cards); 
-            border: 1px solid rgba(59, 78, 60, 0.05); 
-            box-shadow: 0 10px 40px rgba(0,0,0,0.02); 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            text-align: center; 
+        .gift-card {
+            background: #ffffff;
+            padding: 60px 40px;
+            border-radius: var(--radius-cards);
+            border: 1px solid rgba(59, 78, 60, 0.05);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
             position: relative;
             overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1); 
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
 
         .gift-card::before {
@@ -569,26 +677,26 @@
             transition: opacity 0.4s ease;
         }
 
-        .gift-card:hover { 
-            transform: translateY(-10px); 
-            box-shadow: 0 20px 50px rgba(59, 78, 60, 0.08); 
+        .gift-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(59, 78, 60, 0.08);
         }
 
         .gift-card:hover::before {
             opacity: 1;
         }
 
-        .gift-icon { 
-            width: 70px; 
-            height: 70px; 
-            background-color: transparent; 
+        .gift-icon {
+            width: 70px;
+            height: 70px;
+            background-color: transparent;
             border: 1px solid rgba(59, 78, 60, 0.2);
-            color: var(--primary-color); 
-            border-radius: 50%; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            margin-bottom: 30px; 
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
             transition: all 0.4s ease;
         }
 
@@ -598,40 +706,40 @@
             border-color: var(--primary-color);
         }
 
-        .gift-icon svg { 
-            width: 30px; 
-            height: 30px; 
-            stroke-width: 1; 
+        .gift-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke-width: 1;
         }
 
-        .gift-card h3 { 
+        .gift-card h3 {
             font-family: var(--font-heading);
-            font-size: 1.8rem; 
-            margin-bottom: 20px; 
+            font-size: 1.8rem;
+            margin-bottom: 20px;
             color: var(--primary-color);
             font-weight: 400;
         }
 
-        .gift-card p { 
-            font-size: 0.95rem; 
-            color: #777; 
+        .gift-card p {
+            font-size: 0.95rem;
+            color: #777;
             line-height: 1.7;
-            margin-bottom: 35px; 
+            margin-bottom: 35px;
         }
 
-        .card-link-btn { 
-            display: inline-block; 
+        .card-link-btn {
+            display: inline-block;
             padding: 10px 25px;
             border: 1px solid var(--primary-color);
             border-radius: 30px;
-            font-size: 0.75rem; 
-            font-weight: 600; 
-            text-transform: uppercase; 
-            letter-spacing: 2px; 
-            color: var(--primary-color); 
-            transition: all 0.3s ease; 
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--primary-color);
+            transition: all 0.3s ease;
             text-decoration: none;
-            margin-top: auto; 
+            margin-top: auto;
         }
 
         .card-link-btn:hover {
@@ -644,24 +752,24 @@
             padding: 100px 5%;
         }
 
-        .upload-card { 
-            background-color: var(--primary-color); 
+        .upload-card {
+            background-color: var(--primary-color);
             color: var(--secondary-color);
-            padding: 60px 30px; 
-            border-radius: var(--radius-cards); 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            text-align: center; 
+            padding: 60px 30px;
+            border-radius: var(--radius-cards);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             max-width: 900px;
             margin: 0 auto;
-            box-shadow: 0 20px 40px rgba(59, 78, 60, 0.1); 
+            box-shadow: 0 20px 40px rgba(59, 78, 60, 0.1);
         }
 
-        .upload-card:hover { 
-            transform: translateY(-5px); 
-            box-shadow: 0 25px 50px rgba(59, 78, 60, 0.2); 
+        .upload-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 25px 50px rgba(59, 78, 60, 0.2);
         }
 
         .upload-card .gift-icon {
@@ -704,118 +812,118 @@
             box-shadow: 0 8px 15px rgba(0,0,0,0.15);
         }
 
-        /* --- HORIZONTALER, GESCHWUNGENER ZEITSTRAHL --- */
-        .timeline-section { 
-            padding: 120px 5%; 
-            overflow: hidden; 
+        /* --- ZEITSTRAHL --- */
+        .timeline-section {
+            padding: 120px 5%;
+            overflow: hidden;
         }
 
-        .timeline-horizontal { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            position: relative; 
-            max-width: 1000px; 
-            margin: 60px auto; 
-            padding: 150px 0; 
-        }
-        
-        .timeline-wave { 
-            position: absolute; 
-            top: 50%; 
-            left: 0; 
-            width: 100%; 
-            height: 120px; 
-            transform: translateY(-50%); 
-            z-index: 1; 
-            pointer-events: none; 
+        .timeline-horizontal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 150px 0;
         }
 
-        .timeline-wave path { 
-            fill: none; 
-            stroke: rgba(59, 78, 60, 0.3); 
-            stroke-width: 1.5px; 
-            stroke-dasharray: 6 6; 
+        .timeline-wave {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 120px;
+            transform: translateY(-50%);
+            z-index: 1;
+            pointer-events: none;
         }
 
-        .timeline-step { 
-            position: relative; 
-            flex: 1; 
-            display: flex; 
-            justify-content: center; 
-            z-index: 2; 
+        .timeline-wave path {
+            fill: none;
+            stroke: rgba(59, 78, 60, 0.3);
+            stroke-width: 1.5px;
+            stroke-dasharray: 6 6;
         }
 
-        .timeline-dot { 
-            width: 16px; 
-            height: 16px; 
-            background-color: var(--light-bg); 
-            border: 2px solid var(--primary-color); 
-            border-radius: 50%; 
-            position: relative; 
-            z-index: 3; 
-            transition: all 0.3s ease; 
+        .timeline-step {
+            position: relative;
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            z-index: 2;
         }
 
-        .timeline-step:hover .timeline-dot { 
-            background-color: var(--primary-color); 
-            transform: scale(1.4); 
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            background-color: var(--light-bg);
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            position: relative;
+            z-index: 3;
+            transition: all 0.3s ease;
         }
 
-        .timeline-content { 
-            position: absolute; 
-            width: 220px; 
-            left: 50%; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            text-align: center; 
+        .timeline-step:hover .timeline-dot {
+            background-color: var(--primary-color);
+            transform: scale(1.4);
         }
 
-        .timeline-step.top .timeline-content { 
-            bottom: 45px; 
-            transform: translateX(-50%); 
+        .timeline-content {
+            position: absolute;
+            width: 220px;
+            left: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
         }
 
-        .timeline-step.bottom .timeline-content { 
-            top: 45px; 
-            transform: translateX(-50%); 
+        .timeline-step.top .timeline-content {
+            bottom: 45px;
+            transform: translateX(-50%);
         }
 
-        .timeline-icon { 
-            width: 45px; 
-            height: 45px; 
-            margin: 0 auto 12px auto; 
-            background-color: var(--light-bg); 
-            color: var(--primary-color); 
-            border-radius: 50%; 
-            display: flex; 
-            align-items: center; 
-            justify-content: center; 
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05); 
-            border: 1px solid rgba(0,0,0,0.03); 
+        .timeline-step.bottom .timeline-content {
+            top: 45px;
+            transform: translateX(-50%);
         }
 
-        .timeline-icon svg { 
-            width: 20px; 
-            height: 20px; 
-            opacity: 0.8; 
+        .timeline-icon {
+            width: 45px;
+            height: 45px;
+            margin: 0 auto 12px auto;
+            background-color: var(--light-bg);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
         }
 
-        .timeline-date { 
-            display: inline-block; 
-            color: var(--primary-color); 
-            font-weight: 500; 
-            font-size: 0.8rem; 
-            letter-spacing: 2px; 
-            margin-bottom: 4px; 
+        .timeline-icon svg {
+            width: 20px;
+            height: 20px;
+            opacity: 0.8;
         }
 
-        .timeline-content h3 { 
-            margin-bottom: 0; 
-            font-size: 1.6rem; 
-            color: var(--text-color); 
-            font-style: italic; 
+        .timeline-date {
+            display: inline-block;
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 0;
+            font-size: 1.6rem;
+            color: var(--text-color);
+            font-style: italic;
         }
 
         @media (max-width: 900px) {
@@ -829,46 +937,46 @@
         }
 
         /* --- COLLAGE --- */
-        .photo-collage-section { 
-            padding: 80px 5%; 
-            max-width: 900px; 
-            margin: 0 auto; 
+        .photo-collage-section {
+            padding: 80px 5%;
+            max-width: 900px;
+            margin: 0 auto;
         }
 
-        .collage-header { 
-            text-align: center; 
-            margin-bottom: 40px; 
+        .collage-header {
+            text-align: center;
+            margin-bottom: 40px;
         }
 
-        .photo-collage { 
-            display: grid; 
-            grid-template-columns: repeat(4, 1fr); 
-            grid-auto-rows: 150px; 
-            gap: 15px; 
+        .photo-collage {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 150px;
+            gap: 15px;
         }
 
-        .photo-collage img { 
-            width: 100%; 
-            height: 100%; 
-            object-fit: cover; /* Behält das Ausfüllen bei */
-            border-radius: 8px; 
-            transition: transform 0.4s ease, box-shadow 0.4s ease; 
+        .photo-collage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
         }
 
-        .photo-collage img:hover { 
-            transform: scale(1.03); 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
-            z-index: 2; 
-            position: relative; 
+        .photo-collage img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            z-index: 2;
+            position: relative;
         }
-        
-        .photo-collage img:nth-child(1) { grid-column: span 2; grid-row: span 2; } 
-        .photo-collage img:nth-child(2) { grid-column: span 1; grid-row: span 1; } 
-        .photo-collage img:nth-child(3) { grid-column: span 1; grid-row: span 1; } 
-        .photo-collage img:nth-child(4) { grid-column: span 2; grid-row: span 1; } 
-        .photo-collage img:nth-child(5) { grid-column: span 1; grid-row: span 1; } 
-        .photo-collage img:nth-child(6) { grid-column: span 1; grid-row: span 1; } 
-        .photo-collage img:nth-child(7) { grid-column: span 2; grid-row: span 1; } 
+
+        .photo-collage img:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .photo-collage img:nth-child(2) { grid-column: span 1; grid-row: span 1; }
+        .photo-collage img:nth-child(3) { grid-column: span 1; grid-row: span 1; }
+        .photo-collage img:nth-child(4) { grid-column: span 2; grid-row: span 1; }
+        .photo-collage img:nth-child(5) { grid-column: span 1; grid-row: span 1; }
+        .photo-collage img:nth-child(6) { grid-column: span 1; grid-row: span 1; }
+        .photo-collage img:nth-child(7) { grid-column: span 2; grid-row: span 1; }
 
         @media (max-width: 600px) {
             .photo-collage { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 130px; gap: 10px; }
@@ -879,320 +987,388 @@
         }
 
         /* --- FOOTER --- */
-        footer { 
-            background-color: #273328; 
-            color: #d1d1d1; 
-            padding: 80px 5% 40px; 
-            text-align: center; 
-            font-size: 0.9rem; 
+        footer {
+            background-color: #273328;
+            color: #d1d1d1;
+            padding: 80px 5% 40px;
+            text-align: center;
+            font-size: 0.9rem;
         }
 
-        .footer-logo { 
-            margin-bottom: 30px; 
-            opacity: 0.5; 
+        .footer-logo {
+            margin-bottom: 30px;
+            opacity: 0.5;
         }
 
-        .footer-logo img { 
-            max-height: 60px; 
+        .footer-logo img {
+            max-height: 60px;
         }
 
-        footer h4 { 
-            color: #ffffff; 
-            font-size: 1.2rem; 
-            margin-bottom: 20px; 
-            font-family: var(--font-text); 
-            letter-spacing: 2px; 
-            text-transform: uppercase; 
-            font-weight: 400; 
+        footer h4 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-family: var(--font-text);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 400;
         }
 
-        footer p { 
-            margin-bottom: 10px; 
-            font-weight: 300; 
+        footer p {
+            margin-bottom: 10px;
+            font-weight: 300;
         }
 
-        .footer-links { 
-            margin-top: 50px; 
-            padding-top: 30px; 
-            border-top: 1px solid rgba(255,255,255,0.05); 
-            display: flex; 
-            justify-content: center; 
-            gap: 30px; 
-            font-size: 0.8rem; 
-            letter-spacing: 1px; 
-            text-transform: uppercase; 
+        .footer-links {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
         }
 
-        .footer-links a { color: #888; } 
+        .footer-links a { color: #888; }
         .footer-links a:hover { color: #fff; }
     </style>
 </head>
 <body>
 
-    <header class="anim-up delay-1">
-        <div class="logo">
-            <a href="#"><img src="bilder/logo.png" alt="Aaron & Mara Logo"></a>
-        </div>
-        
-        <div class="nav-countdown" id="nav-countdown">
-            <div><span id="nav-days">00</span><span>T</span></div>
-            <div><span id="nav-hours">00</span><span>S</span></div>
-            <div><span id="nav-minutes">00</span><span>M</span></div>
-        </div>
+    <!-- LOGIN OVERLAY -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-card">
+            <img src="bilder/logo2.png" alt="Logo">
+            <h1>Willkommen</h1>
+            <p>Bitte gib das Passwort ein, um die Seite anzusehen.</p>
 
-        <nav>
-            <ul>
-                <li><a href="#infos">Ablauf</a></li>
-                <li><a href="#geschenke">Geschenke</a></li>
-                <li><a href="#fotos">Fotos</a></li>
-                <li><a href="#geschichte">Geschichte</a></li>
-            </ul>
-        </nav>
-    </header>
+            <div id="login-error" class="login-error">Falsches Passwort.</div>
 
-    <section class="hero" id="hero-section">
-        <div class="hero-text anim-up delay-2">
-            <span class="pre-title">Wir trauen uns</span>
-            <h1>Aaron & Mara</h1>
-            <div class="date">28. August 2027</div>
-            
-            <div class="hero-countdown" id="wedding-countdown">
-                <div class="hc-item"><span class="hc-number" id="days">00</span><span class="hc-label">Tage</span></div>
-                <div class="hc-item"><span class="hc-number" id="hours">00</span><span class="hc-label">Std</span></div>
-                <div class="hc-item"><span class="hc-number" id="minutes">00</span><span class="hc-label">Min</span></div>
-                <div class="hc-item"><span class="hc-number" id="seconds">00</span><span class="hc-label">Sek</span></div>
+            <form id="login-form">
+                <div class="login-field">
+                    <label class="login-label">Passwort</label>
+                    <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus>
+                </div>
+                <button type="submit" class="login-btn">Anmelden</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- GESAMTER SEITENINHALT (WIRD ERST BEI LOGIN SICHTBAR) -->
+    <div id="protected-content">
+        <header class="anim-up delay-1">
+            <div class="logo">
+                <a href="#"><img src="bilder/logo.png" alt="Aaron & Mara Logo"></a>
             </div>
-        </div>
-        <div class="hero-img-container anim-up delay-3">
-            <img src="bilder/paarbild.jpg" alt="Mara und Aaron">
-        </div>
-    </section>
 
-    <div class="section-bg-light">
-        <section class="enhanced-quote scroll-anim">
-            <div class="quote-icon-top">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.8">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+            <div class="nav-countdown" id="nav-countdown">
+                <div><span id="nav-days">00</span><span>T</span></div>
+                <div><span id="nav-hours">00</span><span>S</span></div>
+                <div><span id="nav-minutes">00</span><span>M</span></div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#infos">Ablauf</a></li>
+                    <li><a href="#geschenke">Geschenke</a></li>
+                    <li><a href="#fotos">Fotos</a></li>
+                    <li><a href="#geschichte">Geschichte</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <section class="hero" id="hero-section">
+            <div class="hero-text anim-up delay-2">
+                <span class="pre-title">Wir trauen uns</span>
+                <h1>Aaron & Mara</h1>
+                <div class="date">28. August 2027</div>
+
+                <div class="hero-countdown" id="wedding-countdown">
+                    <div class="hc-item"><span class="hc-number" id="days">00</span><span class="hc-label">Tage</span></div>
+                    <div class="hc-item"><span class="hc-number" id="hours">00</span><span class="hc-label">Std</span></div>
+                    <div class="hc-item"><span class="hc-number" id="minutes">00</span><span class="hc-label">Min</span></div>
+                    <div class="hc-item"><span class="hc-number" id="seconds">00</span><span class="hc-label">Sek</span></div>
+                </div>
+            </div>
+            <div class="hero-img-container anim-up delay-3">
+                <img src="bilder/paarbild.jpg" alt="Mara und Aaron">
+            </div>
+        </section>
+
+        <div class="section-bg-light">
+            <section class="enhanced-quote scroll-anim">
+                <div class="quote-icon-top">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="0.8">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418" />
+                    </svg>
+                </div>
+                <blockquote>"Die Liebe ist geduldig und gütig. Sie freut sich an der Wahrheit. Sie erträgt alles, sie glaubt alles, sie hofft alles, sie hält allem stand. Die Liebe hört niemals auf."</blockquote>
+                <span>1. Korinther 13, 4-8</span>
+            </section>
+        </div>
+
+        <section id="infos">
+            <h2 class="scroll-anim">Am Tag selbst.</h2>
+
+            <div class="info-split scroll-anim">
+                <div class="info-text">
+                    <h3>Gottesdienst</h3>
+
+                    <div class="wedding-event-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Wann</h4>
+                                <p>Beginn ist um 13:30 Uhr.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Wo</h4>
+                                <p>Ev. Martinskirche Enzweihingen<br>Hindenburgstraße 3, Vaihingen Enz</p>
+                                <a href="https://maps.google.com/maps?q=Ev.+Martinskirche+Enzweihingen,+Hindenburgstraße+3,+Vaihingen+Enz" target="_blank" class="map-link-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                    Anfahrt
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16"/><path d="M12 22v-9"/><path d="M8 3v5c0 3 2 4 4 4s4-1 4-4V3z"/></svg>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Sektempfang</h4>
+                                <p>Direkt im Anschluss laden wir euch gemeinsam gern zum Sektempfang ein, um gemeinsam anzustoßen.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Opfer</h4>
+                                <p>Aus Dankbarkeit geben wir etwas zurück. Die Spenden gehen hälftig an die Jugendarbeit und den ECKVMM.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="info-img-wrapper">
+                    <div class="info-img"><img src="bilder/kirche.jpg" alt="Die Kirche"></div>
+                </div>
+            </div>
+
+            <div class="info-split reverse scroll-anim">
+                <div class="info-text">
+                    <h3>Die Feier</h3>
+
+                    <div class="wedding-event-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Wann</h4>
+                                <p>Wir empfangen euch ab 17:00 Uhr an der Feierlocation.</p>
+                            </div>
+                        </div>
+
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <div class="detail-content">
+                                <h4>Wo</h4>
+                                <p>Alte Kelter Horrheim<br>Alte Keltergasse 3, Vaihingen Enz</p>
+                                <a href="https://maps.google.com/maps?q=Alte+Kelter+Horrheim,+Alte+Keltergasse+3,+Vaihingen+Enz" target="_blank" class="map-link-btn">
+                                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                                    Anfahrt
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.95rem; line-height: 1.6; color: #555; margin-top: 30px; padding-left: 70px;">
+                        Mit allen geladenen Gästen freuen wir uns auf ein gemeinsames Abendessen, gute Gespräche, kühle Cocktails und eine lange Partynacht mit euch! Bringt gute Laune und bequeme Schuhe mit.
+                    </p>
+                </div>
+                <div class="info-img-wrapper">
+                    <div class="info-img"><img src="bilder/location.jpg" alt="Die Location"></div>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-bg-light">
+            <section id="geschenke" class="scroll-anim">
+                <h2>Geschenkwünsche</h2>
+                <p class="gifts-intro">Am meisten freuen wir uns über euer Kommen und eine unvergessliche Feier. Wer uns darüber hinaus eine Freude machen möchte, findet hier Inspiration.</p>
+
+                <div class="gifts-grid">
+                    <div class="gift-card">
+                        <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
+                        <h3>Haushaltskasse</h3>
+                        <p>Da wir in unsere gemeinsame Zukunft starten, hilft uns ein Zuschuss für unsere Haushaltskasse riesig.</p>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg></div>
+                        <h3>Wohnung</h3>
+                        <p>Ob Kochtopf, Besteck oder Deko, wir richten uns gerade ein. Schaut gerne in unsere digitale Wunschliste.</p>
+                        <a href="https://docs.google.com/spreadsheets/d/13_Smnq9rb-Ajtp9_NVuM6I8JwsplsBfODfIiBpQCf6c/edit?usp=sharing" target="_blank" class="card-link-btn">Liste ansehen</a>
+                    </div>
+                    <div class="gift-card">
+                        <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg></div>
+                        <h3>Jugendarbeit</h3>
+                        <p>Weil uns die nächste Generation am Herzen liegt, freuen wir uns auch über eine Spende für die Jugendarbeit.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <section class="timeline-section scroll-anim" id="geschichte">
+            <h2>Meilensteine</h2>
+            <p style="max-width: 600px; margin: 0 auto; color: #777;">Unser gemeinsamer Weg zum 28.08.2027</p>
+
+            <div class="timeline-horizontal">
+                <svg class="timeline-wave" viewBox="0 0 1000 120" preserveAspectRatio="none">
+                    <path d="M 0 60 C 200 130, 300 -10, 500 60 C 700 130, 800 -10, 1000 60" />
                 </svg>
-            </div>
-            <blockquote>"Die Liebe ist geduldig und gütig. Sie freut sich an der Wahrheit. Sie erträgt alles, sie glaubt alles, sie hofft alles, sie hält allem stand. Die Liebe hört niemals auf."</blockquote>
-            <span>1. Korinther 13, 4-8</span>
-        </section>
-    </div>
 
-    <section id="infos">
-        <h2 class="scroll-anim">Am Tag selbst.</h2>
-        
-        <div class="info-split scroll-anim">
-            <div class="info-text">
-                <h3>Gottesdienst</h3>
-                
-                <div class="wedding-event-details">
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-                        </div>
-                        <div class="detail-content">
-                            <h4>Wann</h4>
-                            <p>Beginn ist um 13:30 Uhr.</p>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        </div>
-                        <div class="detail-content">
-                            <h4>Wo</h4>
-                            <p>Ev. Martinskirche Enzweihingen<br>Hindenburgstraße 3, Vaihingen Enz</p>
-                            <a href="https://maps.google.com/maps?q=Ev.+Martinskirche+Enzweihingen,+Hindenburgstraße+3,+Vaihingen+Enz" target="_blank" class="map-link-btn">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                                Anfahrt
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16"/><path d="M12 22v-9"/><path d="M8 3v5c0 3 2 4 4 4s4-1 4-4V3z"/></svg>
-                        </div>
-                        <div class="detail-content">
-                            <h4>Sektempfang</h4>
-                            <p>Direkt im Anschluss laden wir euch gemeinsam gern zum Sektempfang ein, um gemeinsam anzustoßen.</p>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                        </div>
-                        <div class="detail-content">
-                            <h4>Opfer</h4>
-                            <p>Aus Dankbarkeit geben wir etwas zurück. Die Spenden gehen hälftig an die Jugendarbeit und den ECKVMM.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="info-img-wrapper">
-                <div class="info-img"><img src="bilder/kirche.jpg" alt="Die Kirche"></div>
-            </div>
-        </div>
-
-        <div class="info-split reverse scroll-anim">
-            <div class="info-text">
-                <h3>Die Feier</h3>
-                
-                <div class="wedding-event-details">
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
-                        </div>
-                        <div class="detail-content">
-                            <h4>Wann</h4>
-                            <p>Wir empfangen euch ab 17:00 Uhr an der Feierlocation.</p>
-                        </div>
-                    </div>
-
-                    <div class="detail-item">
-                        <div class="detail-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        </div>
-                        <div class="detail-content">
-                            <h4>Wo</h4>
-                            <p>Alte Kelter Horrheim<br>Alte Keltergasse 3, Vaihingen Enz</p>
-                            <a href="https://maps.google.com/maps?q=Alte+Kelter+Horrheim,+Alte+Keltergasse+3,+Vaihingen+Enz" target="_blank" class="map-link-btn">
-                                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
-                                Anfahrt
-                            </a>
-                        </div>
+                <div class="timeline-step top">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
+                        <span class="timeline-date">14.07.2024</span>
+                        <h3>Verliebt</h3>
                     </div>
                 </div>
 
-                <p style="font-size: 0.95rem; line-height: 1.6; color: #555; margin-top: 30px; padding-left: 70px;">
-                    Mit allen geladenen Gästen freuen wir uns auf ein gemeinsames Abendessen, gute Gespräche, kühle Cocktails und eine lange Partynacht mit euch! Bringt gute Laune und bequeme Schuhe mit.
-                </p>
-            </div>
-            <div class="info-img-wrapper">
-                <div class="info-img"><img src="bilder/location.jpg" alt="Die Location"></div>
-            </div>
-        </div>
-    </section>
+                <div class="timeline-step bottom">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"></circle><path d="M9 8l3-5 3 5H9z"></path></svg></div>
+                        <span class="timeline-date">21.08.2026</span>
+                        <h3>Verlobt</h3>
+                    </div>
+                </div>
 
-    <div class="section-bg-light">
-        <section id="geschenke" class="scroll-anim">
-            <h2>Geschenkwünsche</h2>
-            <p class="gifts-intro">Am meisten freuen wir uns über euer Kommen und eine unvergessliche Feier. Wer uns darüber hinaus eine Freude machen möchte, findet hier Inspiration.</p>
-            
-            <div class="gifts-grid">
-                <div class="gift-card">
-                    <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
-                    <h3>Haushaltskasse</h3>
-                    <p>Da wir in unsere gemeinsame Zukunft starten, hilft uns ein Zuschuss für unsere Haushaltskasse riesig.</p>
+                <div class="timeline-step top">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></div>
+                        <span class="timeline-date">19.09.2027</span>
+                        <h3>Standesamt</h3>
+                    </div>
                 </div>
-                <div class="gift-card">
-                    <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg></div>
-                    <h3>Wohnung</h3>
-                    <p>Ob Kochtopf, Besteck oder Deko, wir richten uns gerade ein. Schaut gerne in unsere digitale Wunschliste.</p>
-                    <a href="https://docs.google.com/spreadsheets/d/13_Smnq9rb-Ajtp9_NVuM6I8JwsplsBfODfIiBpQCf6c/edit?usp=sharing" target="_blank" class="card-link-btn">Liste ansehen</a>
-                </div>
-                <div class="gift-card">
-                    <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg></div>
-                    <h3>Jugendarbeit</h3>
-                    <p>Weil uns die nächste Generation am Herzen liegt, freuen wir uns auch über eine Spende für die Jugendarbeit.</p>
+
+                <div class="timeline-step bottom">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 2v5a4 4 0 0 0 4 4v9h-3v2h8v-2h-3v-9c2.2 0 4-1.8 4-4V2H4z"></path><path d="M12 2v5a4 4 0 0 0 4 4v9h-3v2h8v-2h-3v-9c2.2 0 4-1.8 4-4V2h-8z"></path></svg></div>
+                        <span class="timeline-date">28.08.2027</span>
+                        <h3>Verheiratet</h3>
+                    </div>
                 </div>
             </div>
         </section>
+
+        <div class="section-bg-light">
+            <div class="photo-collage-section scroll-anim" id="fotos">
+                <div class="collage-header">
+                    <h2>Eindrücke</h2>
+                </div>
+                <div class="photo-collage">
+                    <img src="bilder/random1.jpg" alt="Aaron & Mara 1" style="object-position: center 65%;">
+                    <img src="bilder/random8.jpg" alt="Aaron & Mara 2">
+                    <img src="bilder/random3.jpg" alt="Aaron & Mara 3">
+                    <img src="bilder/random6.jpg" alt="Aaron & Mara 4" style="object-position: center 80%;">
+                    <img src="bilder/random2.jpg" alt="Aaron & Mara 5">
+                    <img src="bilder/random7.jpg" alt="Aaron & Mara 6" style="object-position: center 65%;">
+                    <img src="bilder/random5.jpg" alt="Aaron & Mara 7" style="object-position: center 20%;">
+                </div>
+            </div>
+        </div>
+
+        <section class="upload-section scroll-anim">
+            <div class="upload-card">
+                <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></div>
+                <h2>Erinnerungen teilen</h2>
+                <p>Macht gerne fleißig Fotos während der Feier! Wir würden uns wahnsinnig freuen, wenn ihr eure Schnappschüsse im Anschluss in unsere Cloud ladet.</p>
+                <a href="#" target="_blank" class="upload-btn">Bilder hochladen</a>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-logo">
+                <a href="#"><img src="bilder/logo2.png" alt="Aaron & Mara Logo"></a>
+            </div>
+            <h4>Kontakt</h4>
+            <p>Bei Fragen wendet euch gerne jederzeit an uns oder unsere Trauzeugen:</p><br>
+            <p><strong>Mara:</strong> +49 174 5459691 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Aaron:</strong> +49 157 37134072</p>
+            <p><strong>Naemi:</strong> +49 111 222333 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>XYZ:</strong> +49 111 222333</p>
+            <div class="footer-links">
+                <a href="impressum.html">Impressum</a>
+                <a href="datenschutz.html">Datenschutz</a>
+            </div>
+        </footer>
     </div>
-
-    <section class="timeline-section scroll-anim" id="geschichte">
-        <h2>Meilensteine</h2>
-        <p style="max-width: 600px; margin: 0 auto; color: #777;">Unser gemeinsamer Weg zum 28.08.2027</p>
-        
-        <div class="timeline-horizontal">
-            <svg class="timeline-wave" viewBox="0 0 1000 120" preserveAspectRatio="none">
-                <path d="M 0 60 C 200 130, 300 -10, 500 60 C 700 130, 800 -10, 1000 60" />
-            </svg>
-
-            <div class="timeline-step top">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg></div>
-                    <span class="timeline-date">14.07.2024</span>
-                    <h3>Verliebt</h3>
-                </div>
-            </div>
-            
-            <div class="timeline-step bottom">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="14" r="6"></circle><path d="M9 8l3-5 3 5H9z"></path></svg></div>
-                    <span class="timeline-date">21.08.2026</span>
-                    <h3>Verlobt</h3>
-                </div>
-            </div>
-            
-            <div class="timeline-step top">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="9" cy="12" r="6"></circle><circle cx="15" cy="12" r="6"></circle></svg></div>
-                    <span class="timeline-date">19.09.2027</span>
-                    <h3>Standesamt</h3>
-                </div>
-            </div>
-            
-            <div class="timeline-step bottom">
-                <div class="timeline-dot"></div>
-                <div class="timeline-content">
-                    <div class="timeline-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M4 2v5a4 4 0 0 0 4 4v9h-3v2h8v-2h-3v-9c2.2 0 4-1.8 4-4V2H4z"></path><path d="M12 2v5a4 4 0 0 0 4 4v9h-3v2h8v-2h-3v-9c2.2 0 4-1.8 4-4V2h-8z"></path></svg></div>
-                    <span class="timeline-date">28.08.2027</span>
-                    <h3>Verheiratet</h3>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="section-bg-light">
-        <div class="photo-collage-section scroll-anim" id="fotos">
-            <div class="collage-header">
-                <h2>Eindrücke</h2>
-            </div>
-            <div class="photo-collage">
-                <img src="bilder/random1.jpg" alt="Aaron & Mara 1" style="object-position: center 65%;">
-                <img src="bilder/random8.jpg" alt="Aaron & Mara 2">
-                <img src="bilder/random3.jpg" alt="Aaron & Mara 3">
-                <img src="bilder/random6.jpg" alt="Aaron & Mara 4" style="object-position: center 80%;">
-                <img src="bilder/random2.jpg" alt="Aaron & Mara 5">
-                <img src="bilder/random7.jpg" alt="Aaron & Mara 6" style="object-position: center 65%;">
-                <img src="bilder/random5.jpg" alt="Aaron & Mara 7" style="object-position: center 20%;">
-            </div>
-        </div>
-    </div>
-
-    <section class="upload-section scroll-anim">
-        <div class="upload-card">
-            <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg></div>
-            <h2>Erinnerungen teilen</h2>
-            <p>Macht gerne fleißig Fotos während der Feier! Wir würden uns wahnsinnig freuen, wenn ihr eure Schnappschüsse im Anschluss in unsere Cloud ladet.</p>
-            <a href="#" target="_blank" class="upload-btn">Bilder hochladen</a>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-logo">
-            <a href="#"><img src="bilder/logo2.png" alt="Aaron & Mara Logo"></a>
-        </div>
-        <h4>Kontakt</h4>
-        <p>Bei Fragen wendet euch gerne jederzeit an uns oder unsere Trauzeugen:</p><br>
-        <p><strong>Mara:</strong> +49 174 5459691 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>Aaron:</strong> +49 157 37134072</p>
-        <p><strong>Naemi:</strong> +49 111 222333 &nbsp;&nbsp;|&nbsp;&nbsp; <strong>XYZ:</strong> +49 111 222333</p>
-        <div class="footer-links">
-            <a href="impressum.html">Impressum</a>
-            <a href="datenschutz.html">Datenschutz</a>
-        </div>
-    </footer>
 
     <script>
+        // --- LOGIN & SESSION LOGIK ---
         document.addEventListener("DOMContentLoaded", function() {
+            const loginOverlay = document.getElementById("login-overlay");
+            const protectedContent = document.getElementById("protected-content");
+            const loginForm = document.getElementById("login-form");
+            const passwordInput = document.getElementById("password-input");
+            const loginError = document.getElementById("login-error");
+
+            // Prüfen, ob bereits eingeloggt (SessionStorage)
+            if (sessionStorage.getItem("wedding_auth") === "true") {
+                loginOverlay.style.display = "none";
+                protectedContent.style.display = "block";
+                initMainScripts();
+            } else {
+                loginOverlay.style.display = "flex";
+            }
+
+            loginForm.addEventListener("submit", async function(e) {
+                e.preventDefault();
+                loginError.style.display = "none";
+                const password = passwordInput.value;
+
+                try {
+                    const res = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ password })
+                    });
+
+                    if (res.ok) {
+                        sessionStorage.setItem("wedding_auth", "true");
+                        loginOverlay.style.display = "none";
+                        protectedContent.style.display = "block";
+                        initMainScripts();
+                    } else {
+                        loginError.style.display = "block";
+                        passwordInput.value = "";
+                    }
+                } catch (err) {
+                    loginError.textContent = "Netzwerkfehler. Bitte versuche es erneut.";
+                    loginError.style.display = "block";
+                }
+            });
+        });
+
+        // --- HAUPTSKRIPTE (Countdown, Observer etc.) ---
+        function initMainScripts() {
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
@@ -1201,11 +1377,11 @@
                     }
                 });
             }, { threshold: 0.1 });
-            
+
             document.querySelectorAll('.scroll-anim').forEach(el => observer.observe(el));
 
             const countDownDate = new Date("Aug 28, 2027 13:30:00").getTime();
-            
+
             const timer = setInterval(function() {
                 const now = new Date().getTime();
                 const distance = countDownDate - now;
@@ -1234,14 +1410,14 @@
             window.addEventListener('scroll', () => {
                 const heroSection = document.getElementById('hero-section');
                 const navCountdown = document.getElementById('nav-countdown');
-                
-                if (window.scrollY > (heroSection.offsetHeight - 150)) {
+
+                if (heroSection && window.scrollY > (heroSection.offsetHeight - 150)) {
                     navCountdown.classList.add('visible');
-                } else {
+                } else if (navCountdown) {
                     navCountdown.classList.remove('visible');
                 }
             });
-        });
+        }
     </script>
 </body>
 </html>
