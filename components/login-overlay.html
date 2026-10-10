@@ -1,15 +1,32 @@
 <div id="login-overlay" class="login-overlay">
-    <div class="login-card">
-        <img src="bilder/logo2.png" alt="Logo">
-        <h1>Willkommen</h1>
-        <p>Bitte gib das Passwort ein, um die Seite anzusehen.</p>
-        <div id="login-error" class="login-error">Falsches Passwort.</div>
-        <form id="login-form">
-            <div class="login-field">
-                <label class="login-label">Passwort</label>
-                <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus>
+    <div class="login-split-card anim-up">
+        <!-- Linke Seite: Bild & Teaser -->
+        <div class="login-image-side">
+            <img src="bilder/paarbild.jpg" alt="Aaron & Mara">
+            <div class="login-image-overlay">
+                <span class="pre-title">Wir trauen uns</span>
+                <h2>Aaron & Mara</h2>
+                <div class="date">28. August 2027</div>
             </div>
-            <button type="submit" class="login-btn">Anmelden</button>
-        </form>
+        </div>
+
+        <!-- Rechte Seite: Login-Formular -->
+        <div class="login-form-side">
+            <div class="login-logo">
+                <img src="bilder/logo2.png" alt="Logo">
+            </div>
+            <h1>Willkommen</h1>
+            <p>Bitte gib das Passwort ein, um unsere Hochzeitsseite anzusehen.</p>
+
+            <div id="login-error" class="login-error">Falsches Passwort.</div>
+
+            <form id="login-form">
+                <div class="login-field">
+                    <label class="login-label">Passwort</label>
+                    <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus>
+                </div>
+                <button type="submit" class="login-btn">Anmelden</button>
+            </form>
+        </div>
     </div>
 </div>
