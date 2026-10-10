@@ -1,32 +1,54 @@
 <div id="login-overlay" class="login-overlay">
-    <div class="login-split-card anim-up">
-        <!-- Linke Seite: Bild & Teaser -->
-        <div class="login-image-side">
-            <img src="bilder/paarbild.jpg" alt="Aaron & Mara">
-            <div class="login-image-overlay">
+    <div class="login-fullscreen-container">
+        <!-- Linke Seite: Dunkler/Grüner Hero-Bereich im Stil der Landingpage -->
+        <div class="login-left-brand">
+            <div class="login-brand-content">
                 <span class="pre-title">Wir trauen uns</span>
-                <h2>Aaron & Mara</h2>
+                <h1>Aaron & Mara</h1>
                 <div class="date">28. August 2027</div>
+
+                <!-- Bogen-Bild analog zum Landingpage-Hero -->
+                <div class="login-arch-img-wrapper">
+                    <img src="bilder/paarbild.jpg" alt="Aaron & Mara">
+                </div>
+
+                <!-- Inbegriffener Countdown -->
+                <div class="hero-countdown login-countdown" id="login-hero-countdown">
+                    <div class="hc-item"><span class="hc-number" id="login-days">00</span><span class="hc-label">Tage</span></div>
+                    <div class="hc-item"><span class="hc-number" id="login-hours">00</span><span class="hc-label">Std</span></div>
+                    <div class="hc-item"><span class="hc-number" id="login-minutes">00</span><span class="hc-label">Min</span></div>
+                    <div class="hc-item"><span class="hc-number" id="login-seconds">00</span><span class="hc-label">Sek</span></div>
+                </div>
+            </div>
+            <div class="login-left-footer">
+                © Aaron & Mara 2027
             </div>
         </div>
 
-        <!-- Rechte Seite: Login-Formular -->
-        <div class="login-form-side">
-            <div class="login-logo">
-                <img src="bilder/logo2.png" alt="Logo">
-            </div>
-            <h1>Willkommen</h1>
-            <p>Bitte gib das Passwort ein, um unsere Hochzeitsseite anzusehen.</p>
-
-            <div id="login-error" class="login-error">Falsches Passwort.</div>
-
-            <form id="login-form">
-                <div class="login-field">
-                    <label class="login-label">Passwort</label>
-                    <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus>
+        <!-- Rechte Seite: Weißes Portal-Formular -->
+        <div class="login-right-form">
+            <div class="login-form-box">
+                <div class="login-logo-header">
+                    <img src="bilder/logo2.png" alt="Logo">
                 </div>
-                <button type="submit" class="login-btn">Anmelden</button>
-            </form>
+                <span class="login-portal-subtitle">Interner Bereich</span>
+                <h2>Willkommen zurück</h2>
+                <p>Bitte gib das Passwort ein, um die Hochzeitsseite zu öffnen.</p>
+
+                <div id="login-error" class="login-error">Falsches Passwort.</div>
+
+                <form id="login-form">
+                    <div class="login-field">
+                        <label class="login-label">Passwort</label>
+                        <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus>
+                    </div>
+                    <button type="submit" class="login-btn">Anmelden &rarr;</button>
+                </form>
+
+                <div class="login-bottom-links">
+                    <a href="impressum.html">Impressum</a> &bull; <a href="datenschutz.html">Datenschutz</a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
