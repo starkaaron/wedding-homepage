@@ -1,19 +1,21 @@
 <div id="login-overlay" class="login-overlay">
     <div class="login-fullscreen-container">
-        <!-- Linke Seite: Dunkler/Grüner Hero-Bereich im Stil der Landingpage -->
+        <!-- Linke Seite: Grüner Bereich mit Bogen-Rahmen und Countdown -->
         <div class="login-left-brand">
             <div class="login-brand-content">
                 <span class="pre-title">Wir trauen uns</span>
                 <h1>Aaron & Mara</h1>
                 <div class="date">28. August 2027</div>
 
-                <!-- Bogen-Bild analog zum Landingpage-Hero -->
+                <!-- Bogen-Bild mit feinem Rahmen -->
                 <div class="login-arch-img-wrapper">
-                    <img src="bilder/paarbild.jpg" alt="Aaron & Mara">
+                    <div class="login-arch-img-inner">
+                        <img src="bilder/paarbild.jpg" alt="Aaron & Mara">
+                    </div>
                 </div>
 
-                <!-- Inbegriffener Countdown -->
-                <div class="hero-countdown login-countdown" id="login-hero-countdown">
+                <!-- Countdown -->
+                <div class="hero-countdown login-countdown">
                     <div class="hc-item"><span class="hc-number" id="login-days">00</span><span class="hc-label">Tage</span></div>
                     <div class="hc-item"><span class="hc-number" id="login-hours">00</span><span class="hc-label">Std</span></div>
                     <div class="hc-item"><span class="hc-number" id="login-minutes">00</span><span class="hc-label">Min</span></div>
@@ -25,7 +27,7 @@
             </div>
         </div>
 
-        <!-- Rechte Seite: Weißes Portal-Formular -->
+        <!-- Rechte Seite: Portal-Formular -->
         <div class="login-right-form">
             <div class="login-form-box">
                 <div class="login-logo-header">
@@ -39,8 +41,8 @@
 
                 <form id="login-form">
                     <div class="login-field">
-                        <label class="login-label">Passwort</label>
-                        <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus>
+                        <label class="login-label" for="password-input">Passwort</label>
+                        <input id="password-input" class="login-input" type="password" placeholder="Passwort eingeben" required autofocus autocomplete="current-password">
                     </div>
                     <button type="submit" class="login-btn">Anmelden &rarr;</button>
                 </form>

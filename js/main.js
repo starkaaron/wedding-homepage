@@ -1,5 +1,6 @@
 // --- HAUPT-INITIALISIERUNG NACH LADEN DER KOMPONENTEN ---
 document.addEventListener("DOMContentLoaded", async () => {
+    // 1. Komponenten dynamisch nachladen
     const includes = document.querySelectorAll('[data-include]');
     for (const el of includes) {
         const file = el.getAttribute('data-include');
@@ -14,8 +15,9 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     }
 
-    // Sobald alle HTML-Komponenten im DOM sind, starten wir die Logik:
+    // 2. Anwendungslogik & Timer erst nach dem Komponenten-Import starten
     initApp();
+    startCountdown();
 });
 
 function initApp() {
@@ -25,11 +27,11 @@ function initApp() {
     const passwordInput = document.getElementById("password-input");
     const loginError = document.getElementById("login-error");
 
-    // Prüfen, ob bereits eingeloggt (SessionStorage)
+    // Authentifizierung aus SessionStorage prüfen
     if (sessionStorage.getItem("wedding_auth") === "true") {
         if (loginOverlay) loginOverlay.style.display = "none";
         if (protectedContent) protectedContent.style.display = "block";
-        initMainScripts();
+        initScrollObserver();
     } else {
         if (loginOverlay) loginOverlay.style.display = "flex";
     }
@@ -53,13 +55,13 @@ function initApp() {
                     sessionStorage.setItem("wedding_auth", "true");
                     if (loginOverlay) loginOverlay.style.display = "none";
                     if (protectedContent) protectedContent.style.display = "block";
-                    initMainScripts();
+                    initScrollObserver();
                 } else {
                     if (loginError) {
                         loginError.textContent = data.error || "Falsches Passwort.";
                         loginError.style.display = "block";
                     }
-                    passwordInput.value = "";
+                    if (passwordInput) passwordInput.value = "";
                 }
             } catch (err) {
                 if (loginError) {
@@ -71,8 +73,61 @@ function initApp() {
     }
 }
 
-// --- HAUPTSKRIPTE (Countdown, Observer etc.) ---
-function initMainScripts() {
+// --- COUNTDOWN TIMER (HERO, NAV & LOGIN) ---
+function startCountdown() {
+    const countDownDate = new Date("Aug 28, 2027 13:30:00").getTime();
+
+    function updateTimer() {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+
+        if (distance < 0) {
+            return;
+        }
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        const s = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+
+        // Hero Countdown (Landingpage)
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        if (daysEl) daysEl.innerHTML = d;
+        if (hoursEl) hoursEl.innerHTML = h;
+        if (minutesEl) minutesEl.innerHTML = m;
+        if (secondsEl) secondsEl.innerHTML = s;
+
+        // Sticky Navbar Countdown
+        const navDays = document.getElementById("nav-days");
+        const navHours = document.getElementById("nav-hours");
+        const navMinutes = document.getElementById("nav-minutes");
+
+        if (navDays) navDays.innerHTML = d;
+        if (navHours) navHours.innerHTML = h;
+        if (navMinutes) navMinutes.innerHTML = m;
+
+        // Login Countdown
+        const loginDays = document.getElementById("login-days");
+        const loginHours = document.getElementById("login-hours");
+        const loginMinutes = document.getElementById("login-minutes");
+        const loginSeconds = document.getElementById("login-seconds");
+
+        if (loginDays) loginDays.innerHTML = d;
+        if (loginHours) loginHours.innerHTML = h;
+        if (loginMinutes) loginMinutes.innerHTML = m;
+        if (loginSeconds) loginSeconds.innerHTML = s;
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+}
+
+// --- SCROLL OBSERVER FOR ANIMATIONS ---
+function initScrollObserver() {
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -84,53 +139,16 @@ function initMainScripts() {
 
     document.querySelectorAll('.scroll-anim').forEach(el => observer.observe(el));
 
-    const countDownDate = new Date("Aug 28, 2027 13:30:00").getTime();
-
-    const timer = setInterval(function() {
-        const now = new Date().getTime();
-        const distance = countDownDate - now;
-
-        if (distance < 0) {
-            clearInterval(timer);
-            const countdownEl = document.getElementById("wedding-countdown");
-            if (countdownEl) {
-                countdownEl.innerHTML = "<div style='font-family: var(--font-heading); font-size: 1.5rem; color: var(--primary-color);'>Heute ist unser großer Tag!</div>";
-            }
-            return;
-        }
-
-        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
-        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
-        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
-        const s = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
-
-        const daysEl = document.getElementById("days");
-        const hoursEl = document.getElementById("hours");
-        const minutesEl = document.getElementById("minutes");
-        const secondsEl = document.getElementById("seconds");
-
-        if (daysEl) daysEl.innerHTML = d;
-        if (hoursEl) hoursEl.innerHTML = h;
-        if (minutesEl) minutesEl.innerHTML = m;
-        if (secondsEl) secondsEl.innerHTML = s;
-
-        const navDays = document.getElementById("nav-days");
-        const navHours = document.getElementById("nav-hours");
-        const navMinutes = document.getElementById("nav-minutes");
-
-        if (navDays) navDays.innerHTML = d;
-        if (navHours) navHours.innerHTML = h;
-        if (navMinutes) navMinutes.innerHTML = m;
-    }, 1000);
-
     window.addEventListener('scroll', () => {
         const heroSection = document.getElementById('hero-section');
         const navCountdown = document.getElementById('nav-countdown');
 
-        if (heroSection && window.scrollY > (heroSection.offsetHeight - 150)) {
-            navCountdown.classList.add('visible');
-        } else if (navCountdown) {
-            navCountdown.classList.remove('visible');
+        if (heroSection && navCountdown) {
+            if (window.scrollY > (heroSection.offsetHeight - 150)) {
+                navCountdown.classList.add('visible');
+            } else {
+                navCountdown.classList.remove('visible');
+            }
         }
     });
 }
