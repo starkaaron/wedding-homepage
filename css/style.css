@@ -58,14 +58,21 @@ body {
     width: 50%;
     background-color: var(--primary-color);
     color: #ffffff;
-    padding: 30px 5%;
+    padding: 30px 6%;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
     position: relative;
     overflow-y: auto;
+}
+
+/* Logo oben links */
+.login-top-logo img {
+    max-height: 38px;
+    filter: brightness(0) invert(1); /* Macht das Logo weiß auf grünem Grund */
+    opacity: 0.9;
 }
 
 .login-brand-content {
@@ -75,6 +82,8 @@ body {
     align-items: center;
     width: 100%;
     max-width: 450px;
+    align-self: center;
+    text-align: center;
 }
 
 .login-left-brand .pre-title {
@@ -102,7 +111,7 @@ body {
     margin-bottom: 20px;
 }
 
-/* Exakter Bogen-Rahmen analog zum Kirchen-Style */
+/* Bogen-Bild mit versetztem Rahmen */
 .login-arch-wrapper {
     position: relative;
     width: 200px;
@@ -190,11 +199,6 @@ body {
     width: 100%;
     max-width: 380px;
     text-align: left;
-}
-
-.login-logo-header img {
-    max-height: 38px;
-    margin-bottom: 25px;
 }
 
 .login-portal-subtitle {
@@ -304,18 +308,48 @@ body {
     color: var(--primary-color);
 }
 
-/* Responsive: Auf Mobile (unter 900px) wird das linke Bild komplett ausgeblendet */
+/* --- MOBILE VIEW RESPONSIVE (Exakt wie in deinem Referenz-Screenshot) --- */
 @media (max-width: 900px) {
     .login-fullscreen-container {
         flex-direction: column;
+        overflow-y: auto;
     }
+
     .login-left-brand {
-        display: none; /* Bild & Linke Seite auf Smartphones komplett weg */
+        width: 100%;
+        padding: 30px 25px 40px 25px;
+        align-items: flex-start;
+        text-align: left;
     }
+
+    .login-brand-content {
+        align-items: flex-start;
+        text-align: left;
+        margin: 20px 0 0 0;
+    }
+
+    /* Das Bild wird im Mobile-View entfernt */
+    .login-arch-wrapper {
+        display: none;
+    }
+
+    .login-countdown {
+        justify-content: flex-start;
+        margin-top: 10px;
+    }
+
+    .login-left-footer {
+        display: none; /* Im Mobile-Header ausblenden */
+    }
+
+    /* Weiße Karte schließt oben abgerundet an den grünen Bereich an */
     .login-right-form {
         width: 100%;
-        height: 100%;
-        padding: 30px 20px;
+        padding: 40px 25px;
+        border-radius: 24px 24px 0 0;
+        margin-top: -20px; /* Leichte Überlappung wie im Beispiel */
+        position: relative;
+        z-index: 2;
     }
 }
 
