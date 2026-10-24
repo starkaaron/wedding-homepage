@@ -181,7 +181,8 @@ body {
 
 .login-left-footer {
     font-size: 0.75rem;
-    color: rgba(255, 255, 255, 0.4);
+    /*color: rgba(255, 255, 255, 0.4);*/
+    color: var(--text-color);
     letter-spacing: 1px;
 }
 
