@@ -1,0 +1,13 @@
+<dialog class="modal" id="wish-dialog" aria-labelledby="wish-dialog-title">
+    <button type="button" class="modal-close" data-close-dialog aria-label="Schließen">&times;</button>
+    <h2 id="wish-dialog-title"></h2>
+    <p id="wish-dialog-text"></p>
+    <form id="wish-form">
+        <div class="form-field">
+            <label class="form-label" for="wish-name">Dein Name</label>
+            <input id="wish-name" class="form-input" type="text" required maxlength="100" autocomplete="name" autofocus>
+        </div>
+        <div class="form-error" id="wish-error" role="alert"></div>
+        <button type="submit" class="btn-primary" id="wish-submit"></button>
+    </form>
+</dialog>

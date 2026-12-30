@@ -1,3 +1,7 @@
+import { SESSION_EXPIRED_EVENT, closeDialogs, initDialogs } from "./common.js";
+import { initRsvp } from "./rsvp.js";
+import { initWishlist, loadWishlist } from "./wishlist.js";
+
 // --- HAUPT-INITIALISIERUNG NACH LADEN DER KOMPONENTEN ---
 document.addEventListener("DOMContentLoaded", async () => {
     // 1. Komponenten dynamisch nachladen
@@ -16,6 +20,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     // 2. Anwendungslogik & Timer erst nach dem Komponenten-Import starten
+    initDialogs();
+    initWishlist();
+    initRsvp();
     initApp();
     startCountdown();
 });
@@ -27,11 +34,31 @@ function initApp() {
     const passwordInput = document.getElementById("password-input");
     const loginError = document.getElementById("login-error");
 
-    // Authentifizierung aus SessionStorage prüfen
-    if (sessionStorage.getItem("wedding_auth") === "true") {
+    function showContent() {
         if (loginOverlay) loginOverlay.style.display = "none";
         if (protectedContent) protectedContent.style.display = "block";
         initScrollObserver();
+        loadWishlist();
+    }
+
+    document.addEventListener(SESSION_EXPIRED_EVENT, () => {
+        sessionStorage.removeItem("wedding_auth");
+        closeDialogs();
+        if (protectedContent) protectedContent.style.display = "none";
+        if (loginOverlay) loginOverlay.style.display = "flex";
+        if (loginError) {
+            loginError.textContent = "Bitte melde dich noch einmal an.";
+            loginError.style.display = "block";
+        }
+        if (passwordInput) {
+            passwordInput.value = "";
+            passwordInput.focus();
+        }
+    });
+
+    // Only decides what is shown first. Access to the data is checked by the API via cookie.
+    if (sessionStorage.getItem("wedding_auth") === "true") {
+        showContent();
     } else {
         if (loginOverlay) loginOverlay.style.display = "flex";
     }
@@ -53,9 +80,7 @@ function initApp() {
 
                 if (res.ok && data.success) {
                     sessionStorage.setItem("wedding_auth", "true");
-                    if (loginOverlay) loginOverlay.style.display = "none";
-                    if (protectedContent) protectedContent.style.display = "block";
-                    initScrollObserver();
+                    showContent();
                 } else {
                     if (loginError) {
                         loginError.textContent = data.error || "Falsches Passwort.";
@@ -127,7 +152,13 @@ function startCountdown() {
 }
 
 // --- SCROLL OBSERVER FOR ANIMATIONS ---
+let scrollObserverStarted = false;
+
 function initScrollObserver() {
+    // Runs again after a new login, but must only be set up once.
+    if (scrollObserverStarted) return;
+    scrollObserverStarted = true;
+
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {

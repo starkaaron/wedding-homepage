@@ -29,25 +29,10 @@
         <div data-include="components/collage.html"></div>
         <div data-include="components/upload.html"></div>
         <div data-include="components/footer.html"></div>
+        <div data-include="components/wish-dialog.html"></div>
+        <div data-include="components/rsvp-dialog.html"></div>
     </div>
 
-    <script src="js/main.js"></script>
-    <script>
-        document.addEventListener("DOMContentLoaded", async () => {
-            const includes = document.querySelectorAll('[data-include]');
-            for (const el of includes) {
-                const file = el.getAttribute('data-include');
-                try {
-                    const res = await fetch(file);
-                    if (res.ok) {
-                        const html = await res.text();
-                        el.outerHTML = html;
-                    }
-                } catch (e) {
-                    console.error('Fehler beim Laden der Komponente:', file, e);
-                }
-            }
-        });
-    </script>
+    <script type="module" src="js/main.js"></script>
 </body>
 </html>

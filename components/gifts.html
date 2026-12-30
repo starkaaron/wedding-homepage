@@ -1,9 +1,9 @@
 <div class="section-bg-light">
-    <section id="geschenke" class="scroll-anim">
-        <h2>Geschenkwünsche</h2>
-        <p class="gifts-intro">Am meisten freuen wir uns über euer Kommen und eine unvergessliche Feier. Wer uns darüber hinaus eine Freude machen möchte, findet hier Inspiration.</p>
+    <section id="geschenke">
+        <h2 class="scroll-anim">Geschenkwünsche</h2>
+        <p class="gifts-intro scroll-anim">Am meisten freuen wir uns über euer Kommen und eine unvergessliche Feier. Wer uns darüber hinaus eine Freude machen möchte, findet hier Inspiration.</p>
 
-        <div class="gifts-grid">
+        <div class="gifts-grid scroll-anim">
             <div class="gift-card">
                 <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg></div>
                 <h3>Haushaltskasse</h3>
@@ -13,7 +13,7 @@
                 <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg></div>
                 <h3>Wohnung</h3>
                 <p>Ob Kochtopf, Besteck oder Deko, wir richten uns gerade ein. Schaut gerne in unsere digitale Wunschliste.</p>
-                <a href="https://docs.google.com/spreadsheets/d/13_Smnq9rb-Ajtp9_NVuM6I8JwsplsBfODfIiBpQCf6c/edit?usp=sharing" target="_blank" class="card-link-btn">Liste ansehen</a>
+                <a href="#wunschliste" class="card-link-btn">Zur Wunschliste</a>
             </div>
             <div class="gift-card">
                 <div class="gift-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" /></svg></div>
@@ -21,5 +21,24 @@
                 <p>Weil uns die nächste Generation am Herzen liegt, freuen wir uns auch über eine Spende für die Jugendarbeit.</p>
             </div>
         </div>
+
+        <!-- No .scroll-anim here: a long list never reaches the observer's 10 % threshold on phones. -->
+        <div class="wishlist" id="wunschliste">
+            <h3>Unsere Wunschliste</h3>
+            <p>Sucht euch etwas aus und reserviert es, damit nichts doppelt geschenkt wird.</p>
+            <ul class="wishlist-grid" id="wishlist-grid"></ul>
+            <p class="wishlist-status" id="wishlist-status" role="status"></p>
+            <button type="button" class="card-link-btn" id="wishlist-retry" hidden>Erneut versuchen</button>
+        </div>
+
+        <template id="wish-card-template">
+            <li class="gift-card wish-card">
+                <span class="wish-badge" hidden>Bereits verschenkt</span>
+                <h4></h4>
+                <p hidden></p>
+                <a class="wish-link" target="_blank" rel="noopener noreferrer" hidden>Beispiel ansehen</a>
+                <button type="button" class="card-link-btn"></button>
+            </li>
+        </template>
     </section>
 </div>
