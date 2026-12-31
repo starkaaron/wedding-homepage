@@ -6,6 +6,7 @@ Willkommen zum Repository der offiziellen Hochzeitswebsite von **Mara & Aaron**.
 
 ## 🌟 Features & Funktionen
 
+* **Briefumschlag:** Öffnet sich einmal direkt nach dem Login und gibt dann die Startseite frei.
 * **Willkommensseite / Home:** Countdown bis zum Hochzeitstag, Hero-Banner & persönliche Begrüßung.
 * **Ablauf & Programm (Schedule):** Übersichtlicher Zeitplan mit Uhrzeiten und Orten (Trauung, Sektempfang, Festessen, Party).
 * **Location & Anreise:** Karten-Integration (Google Maps / OpenStreetMap), Anfahrtsbeschreibungen sowie Tipps zu Parkmöglichkeiten und Unterkünften.
