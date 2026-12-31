@@ -520,6 +520,7 @@ body {
     color: var(--primary-color);
     text-align: center;
     overflow: hidden;
+    outline: none;
     transition: opacity 0.9s ease; /* Dauer auch in js/envelope.js */
 }
 
@@ -530,10 +531,6 @@ body {
 .envelope-overlay.is-leaving {
     opacity: 0;
     pointer-events: none;
-}
-
-.envelope-overlay.is-plain > * {
-    display: none;
 }
 
 /* Der Umschlag füllt den ganzen Bildschirm */
@@ -689,6 +686,20 @@ body {
 .envelope-overlay.is-open .envelope-fold-bottom { transform: rotateX(-100deg); }
 .envelope-overlay.is-open .envelope-card { transform: none; }
 .envelope-overlay.is-open.is-leaving .envelope { transform: scale(1.08); }
+
+/* Bei "Bewegung reduzieren" blendet der Umschlag aus, statt aufzuklappen */
+@media (prefers-reduced-motion: reduce) {
+    .envelope-overlay .envelope .envelope-card { transform: none; }
+
+    .envelope-overlay .envelope .envelope-fold {
+        transform: none;
+        transition: opacity 0.8s ease;
+    }
+
+    .envelope-overlay.is-open .envelope .envelope-fold { opacity: 0; }
+    .envelope-overlay .envelope .envelope-seal { transform: translate(-50%, -50%); }
+    .envelope-overlay.is-open.is-leaving .envelope { transform: none; }
+}
 
 /* --- DEZENTES, GEPÄRGTES WASSERZEICHEN --- */
 body::before {

@@ -2,10 +2,13 @@
 const OPENING_MS = 2600;
 const FADE_OUT_MS = 900;
 
-// Shows the envelope and calls onReveal once the page should appear behind it.
+const SEEN_KEY = "wedding_envelope_seen";
+
+// Shows the envelope once per tab and calls onReveal once the page should appear behind it.
 export function playEnvelope(onReveal) {
     const overlay = document.getElementById("envelope");
-    if (!overlay) return onReveal();
+    if (!overlay || sessionStorage.getItem(SEEN_KEY)) return onReveal();
+    sessionStorage.setItem(SEEN_KEY, "true");
 
     const openButton = document.getElementById("envelope-open");
     let revealTimer;
@@ -22,17 +25,11 @@ export function playEnvelope(onReveal) {
 
     overlay.hidden = false;
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        overlay.classList.add("is-plain");
-        // Two frames let the browser paint the overlay before it fades out.
-        requestAnimationFrame(() => requestAnimationFrame(reveal));
-        return;
-    }
-
     openButton.addEventListener("click", () => {
         overlay.classList.add("is-open");
         revealTimer = setTimeout(reveal, OPENING_MS);
     }, { once: true });
     document.getElementById("envelope-skip").addEventListener("click", reveal);
-    openButton.focus({ preventScroll: true });
+    // Focus the overlay, not the seal: otherwise the focus ring shows up without using the Tab key.
+    overlay.focus({ preventScroll: true });
 }

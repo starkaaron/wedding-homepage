@@ -34,7 +34,6 @@ function initApp() {
     const loginForm = document.getElementById("login-form");
     const passwordInput = document.getElementById("password-input");
     const loginError = document.getElementById("login-error");
-    let hasSessionExpired = false;
 
     function showContent() {
         if (loginOverlay) loginOverlay.style.display = "none";
@@ -44,7 +43,6 @@ function initApp() {
     }
 
     document.addEventListener(SESSION_EXPIRED_EVENT, () => {
-        hasSessionExpired = true;
         sessionStorage.removeItem("wedding_auth");
         closeDialogs();
         if (protectedContent) protectedContent.style.display = "none";
@@ -83,12 +81,8 @@ function initApp() {
 
                 if (res.ok && data.success) {
                     sessionStorage.setItem("wedding_auth", "true");
-                    if (hasSessionExpired) {
-                        showContent();
-                    } else {
-                        if (loginOverlay) loginOverlay.style.display = "none";
-                        playEnvelope(showContent);
-                    }
+                    if (loginOverlay) loginOverlay.style.display = "none";
+                    playEnvelope(showContent);
                 } else {
                     if (loginError) {
                         loginError.textContent = data.error || "Falsches Passwort.";
