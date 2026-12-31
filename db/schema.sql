@@ -15,11 +15,19 @@ CREATE TABLE IF NOT EXISTS wishlist_items (
 
 CREATE TABLE IF NOT EXISTS rsvp_responses (
     id               integer GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    name             text        NOT NULL CHECK (char_length(name) BETWEEN 1 AND 100),
+    names            text[]      NOT NULL,
+    guest_count      integer     NOT NULL CHECK (guest_count BETWEEN 1 AND 20),
     brings_something boolean     NOT NULL,
-    contribution     text        CHECK (contribution IN ('sektempfang', 'nachtisch_abends', 'nachtisch_feier')),
+    time_slot        text        CHECK (time_slot IN ('Sektempfang', 'Abends')),
+    taste            text        CHECK (taste IN ('Salzig', 'Süß')),
     message          text        CHECK (char_length(message) <= 1000),
     consent_at       timestamptz NOT NULL,
     created_at       timestamptz NOT NULL DEFAULT now(),
-    CONSTRAINT contribution_matches_answer CHECK (brings_something = (contribution IS NOT NULL))
+    CONSTRAINT guest_count_matches_names CHECK (guest_count = cardinality(names)),
+    CONSTRAINT names_are_filled CHECK (array_position(names, NULL) IS NULL AND '' <> ALL (names)),
+    CONSTRAINT names_length CHECK (char_length(array_to_string(names, '')) <= 2000),
+    CONSTRAINT contribution_matches_answer CHECK (
+        brings_something = (time_slot IS NOT NULL)
+        AND brings_something = (taste IS NOT NULL)
+    )
 );

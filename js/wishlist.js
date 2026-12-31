@@ -64,10 +64,10 @@ function createCard(item) {
         description.hidden = false;
     }
 
-    if (/^https?:\/\//.test(item.url ?? "")) {
+    if (isWebUrl(item.url)) {
         const link = card.querySelector(".wish-link");
         link.href = item.url;
-        link.setAttribute("aria-label", `Beispiel für ${item.title} ansehen`);
+        link.setAttribute("aria-label", `Zum Produkt: ${item.title}`);
         link.hidden = false;
     }
 
@@ -76,6 +76,15 @@ function createCard(item) {
     button.setAttribute("aria-label", `${button.textContent}: ${item.title}`);
     button.addEventListener("click", () => openWishDialog(item, action));
     return card;
+}
+
+// Blocks javascript: and other schemes that must never end up in a link.
+function isWebUrl(value) {
+    try {
+        return ["http:", "https:"].includes(new URL(value).protocol);
+    } catch {
+        return false;
+    }
 }
 
 function openWishDialog(item, actionName) {

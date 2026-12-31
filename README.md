@@ -9,8 +9,8 @@ Willkommen zum Repository der offiziellen Hochzeitswebsite von **Mara & Aaron**.
 * **Willkommensseite / Home:** Countdown bis zum Hochzeitstag, Hero-Banner & persönliche Begrüßung.
 * **Ablauf & Programm (Schedule):** Übersichtlicher Zeitplan mit Uhrzeiten und Orten (Trauung, Sektempfang, Festessen, Party).
 * **Location & Anreise:** Karten-Integration (Google Maps / OpenStreetMap), Anfahrtsbeschreibungen sowie Tipps zu Parkmöglichkeiten und Unterkünften.
-* **Wunschliste / Geschenke:** Hinweise zur Haushaltskasse und eine Wunschliste, in der Gäste Geschenke reservieren und wieder freigeben.
-* **Anmeldung (RSVP):** Formular mit Mitbring-Auswahl und Freitext.
+* **Wunschliste / Geschenke:** Hinweise zur Haushaltskasse und eine Wunschliste, in der Gäste Geschenke reservieren und wieder freigeben. Wünsche können einen Link „Zum Produkt“ haben.
+* **Anmeldung (RSVP):** Formular für Einzelpersonen, Familien und Gruppen (bis 20 Personen) mit Mitbring-Auswahl und Freitext, z. B. für Allergien.
 * **Galerie (Post-Wedding):** Nach der Hochzeit ein Ort zum Anschauen und Hochladen der Fotos.
 
 ---
@@ -43,6 +43,18 @@ Ein neues `SESSION_SECRET` meldet alle Gäste ab. Das ist sinnvoll, wenn das Pas
 
 ---
 
+## 🔄 Update auf die Gruppenanmeldung
+
+Nur nötig, wenn `db/schema.sql` schon mit der ersten Version der Anmeldung (ein Name pro Eintrag) ausgeführt wurde. Direkt vor dem Deployment im SQL Editor ausführen, danach `db/schema.sql` noch einmal komplett:
+
+```sql
+ALTER TABLE rsvp_responses RENAME TO rsvp_responses_old;
+```
+
+Bisherige Anmeldungen bleiben in `rsvp_responses_old` erhalten. Die Tabelle nach dem Übertragen löschen, spätestens zur Löschfrist: `DROP TABLE rsvp_responses_old;`
+
+---
+
 ## 🚀 Lokale Entwicklung
 
 ```bash
@@ -66,12 +78,18 @@ vercel dev                   # http://localhost:3000
 Alles läuft über den SQL Editor der Neon-Konsole:
 
 ```sql
--- Wunsch hinzufügen
+-- Wunsch hinzufügen (url ist optional und muss mit http:// oder https:// beginnen, sonst NULL)
 INSERT INTO wishlist_items (title, description, url, sort_order)
 VALUES ('Titel', 'Beschreibung', 'https://example.com', 40);
 
 -- Anmeldungen ansehen
 SELECT * FROM rsvp_responses ORDER BY created_at;
+
+-- Gesamtzahl der Gäste
+SELECT sum(guest_count) FROM rsvp_responses;
+
+-- Mitgebrachtes zählen
+SELECT time_slot, taste, count(*) FROM rsvp_responses WHERE brings_something GROUP BY time_slot, taste;
 
 -- Nach der Hochzeit löschen (laut Datenschutzerklärung bis 28.11.2027)
 DELETE FROM rsvp_responses;
